@@ -92,3 +92,31 @@ a.bg-brand-green.uppercase:active{transform:translateY(3px);box-shadow:0 2px 0 #
 .tw-toc li{margin:.25rem 0}
 
 @media (prefers-reduced-motion:reduce){.tw-hero__img,.tw-btn3d,.tw-hero__content{animation:none!important}}
+
+/* ===== v2: suurem logo, 3D menüü, alamlehtede hero-pildid, piltide 3D ===== */
+.tw-logo{height:36px;transition:transform .35s cubic-bezier(.16,1,.3,1),filter .35s}
+@media (min-width:768px){.tw-logo{height:44px}}
+.cms-navbar a:hover .tw-logo{transform:perspective(500px) rotateX(8deg) translateY(-2px) scale(1.04);filter:drop-shadow(0 6px 10px rgba(0,90,30,.25))}
+.cms-navbar .h-16{height:4.5rem}
+@media (min-width:768px){
+ .cms-navbar nav.md\:flex{perspective:600px}
+ .cms-navbar nav.md\:flex>a:not(.bg-brand-green){position:relative;display:inline-block;transform-style:preserve-3d;transition:transform .35s cubic-bezier(.16,1,.3,1),color .25s,text-shadow .35s}
+ .cms-navbar nav.md\:flex>a:not(.bg-brand-green)::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:2px;background:#00a33a;border-radius:2px;transform:scaleX(0);transform-origin:left;transition:transform .35s cubic-bezier(.16,1,.3,1)}
+ .cms-navbar nav.md\:flex>a:not(.bg-brand-green):hover{transform:translateY(-3px) rotateX(18deg) translateZ(14px);color:#00a33a;text-shadow:0 7px 10px rgba(0,100,35,.22)}
+ .cms-navbar nav.md\:flex>a:not(.bg-brand-green):hover::after{transform:scaleX(1)}
+}
+.cms-navbar a.bg-brand-green{--rx:0deg;--ry:0deg;--lift:0px;color:#fff!important;font-weight:600;border-radius:10px!important;
+ background:linear-gradient(180deg,#14c158,#00a33a)!important;box-shadow:0 4px 0 #006b26,0 10px 22px rgba(0,60,20,.28);
+ transform:perspective(500px) translateY(var(--lift)) rotateX(var(--rx)) rotateY(var(--ry));transition:transform .25s ease,box-shadow .25s ease!important;will-change:transform}
+.cms-navbar a.bg-brand-green:hover{--lift:-3px;box-shadow:0 7px 0 #006b26,0 16px 28px rgba(0,60,20,.32)}
+.cms-navbar a.bg-brand-green:active{--lift:3px;box-shadow:0 1px 0 #006b26,0 4px 10px rgba(0,60,20,.25)}
+
+.tw-shero{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.tw-shero__img{position:absolute;inset:-3%;width:106%;height:106%;max-width:none;object-fit:cover;animation:twDrift 30s ease-in-out infinite alternate;filter:saturate(1.12) contrast(1.04)}
+.tw-shero__shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(250,252,250,.72),rgba(250,252,250,.82))}
+@media (min-width:768px){.tw-shero__shade{background:linear-gradient(90deg,#fafcfa 0%,rgba(250,252,250,.93) 30%,rgba(250,252,250,.55) 52%,rgba(250,252,250,0) 75%),linear-gradient(0deg,rgba(250,252,250,.9),rgba(250,252,250,0) 22%)}}
+@keyframes twDrift{0%{transform:scale(1) translate(0,0)}100%{transform:scale(1.07) translate(-1.5%,-1%)}}
+
+.tw-tilt{transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(var(--tz,0px));will-change:transform}
+.tw-tilt.is-tilting{--tz:18px;box-shadow:0 26px 50px -18px rgba(8,30,15,.45);transition:transform .12s linear,box-shadow .45s}
+@media (prefers-reduced-motion:reduce){.tw-shero__img{animation:none}.tw-tilt,.cms-navbar nav a{transition:none!important;transform:none!important}}
