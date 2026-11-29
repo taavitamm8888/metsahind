@@ -13,10 +13,10 @@
       if(lift)el.style.setProperty('--lift','0px');el.classList.remove('is-tilting');
     });
   }
-  document.querySelectorAll('.cms-navbar a.bg-brand-green,[data-tilt]').forEach(function(b){if(!b.dataset.twb){b.dataset.twb=1;bind(b,14,'-3px')}});
+  document.querySelectorAll('[data-tilt]').forEach(function(b){if(!b.dataset.twb){b.dataset.twb=1;bind(b,6,'-2px')}});
   document.querySelectorAll('main img, section img, article img').forEach(function(img){
     if(img.closest('.cms-navbar')||img.classList.contains('tw-logo')||img.classList.contains('tw-hero__img')||img.classList.contains('tw-shero__img'))return;
     if(img.getBoundingClientRect().width<160)return;
-    img.classList.add('tw-tilt');bind(img,9);
+    img.classList.add('tw-tilt');bind(img,6);
   });
 })();
