@@ -26,7 +26,7 @@
   <meta name="twitter:title" content="Metsaomaniku teadmised | Titanwood OÜ">
   <meta name="twitter:description" content="Kasulik lugemine metsaomanikule — raieõigus, metsa ülestöötamine, hinna kujunemine ja metsanduse mõisted lihtsas keeles.">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Metsaomaniku teadmised | Titanwood OÜ","description":"Kasulik lugemine metsaomanikule — raieõigus, metsa ülestöötamine, hinna kujunemine ja metsanduse mõisted lihtsas keeles.","url":"https://www.metsahind.com/teadmised","inLanguage":"et","isPartOf":{"@type":"WebSite","name":"Titanwood","url":"https://www.metsahind.com"},"dateModified":"2026-06-20T09:17:27+03:00"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.metsahind.com"},{"@type":"ListItem","position":2,"name":"Teadmised","item":"https://www.metsahind.com/teadmised"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Avaleht","item":"https://www.metsahind.com"},{"@type":"ListItem","position":2,"name":"Teadmised","item":"https://www.metsahind.com/teadmised"}]}</script>
     <link rel="icon" href="@seed/favicon_titanwood.PNG">    
 
     <!-- Google Fonts -->
@@ -48,6 +48,7 @@
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
     <link rel="stylesheet" href="/templates/metsahind/assets/style.css">
+    <link rel="stylesheet" href="/assets/titanwood-extra.css">
 
     
 
@@ -73,7 +74,7 @@
     <div class="absolute inset-0 bg-[#fafcfa]"></div>
     <div class="relative w-full lg:max-w-[75%] mx-auto px-6 h-16 flex items-center justify-between">
         <a href="/" class="flex items-center gap-3 group">
-                            <span class="text-xl font-serif font-bold tracking-tight text-brand-dark">Titanwood</span>
+                            <img src="/assets/uploads/titanwood-logo-600.webp" alt="Titanwood OÜ logo" class="tw-logo" width="600" height="114">
                     </a>
 
         <!-- Desktop nav -->
@@ -146,7 +147,7 @@
     <div class="w-full lg:max-w-[75%] mx-auto px-6 relative z-10">
         <div class="grid grid-cols-1 md:grid-cols-2 gap-px bg-white/5 border border-brand-dark/5">
                         <a href="/raieoigus" class="group block bg-[#fafcfa] p-8 md:p-12 hover:bg-brand-dark/[0.02] transition-colors relative">
-                <img src="/assets/uploads/blogi/mh-raieoigus.webp" alt="" loading="lazy" class="w-full aspect-[16/9] object-cover mb-6">
+                <img src="/assets/uploads/blogi/mh-raieoigus.webp" alt="Raieõiguse müük ja ost Eestis" loading="lazy" class="w-full aspect-[16/9] object-cover mb-6">
                 <div class="flex items-center gap-3 mb-6 text-[11px] uppercase tracking-widest font-medium">
                     <span class="text-brand-green">Raieõigus</span>
                                     </div>
@@ -159,7 +160,7 @@
                 </div>
             </a>
                         <a href="/metsa-ulestootamine" class="group block bg-[#fafcfa] p-8 md:p-12 hover:bg-brand-dark/[0.02] transition-colors relative">
-                <img src="/assets/uploads/blogi/mh-ulestootamine.webp" alt="" loading="lazy" class="w-full aspect-[16/9] object-cover mb-6">
+                <img src="/assets/uploads/blogi/mh-ulestootamine.webp" alt="Metsa ülestöötamine ja raieliigid" loading="lazy" class="w-full aspect-[16/9] object-cover mb-6">
                 <div class="flex items-center gap-3 mb-6 text-[11px] uppercase tracking-widest font-medium">
                     <span class="text-brand-green">Metsamajandus</span>
                                     </div>
@@ -172,7 +173,7 @@
                 </div>
             </a>
                         <a href="/metsa-hind" class="group block bg-[#fafcfa] p-8 md:p-12 hover:bg-brand-dark/[0.02] transition-colors relative">
-                <img src="/assets/uploads/blogi/mh-metsa-hind.webp" alt="" loading="lazy" class="w-full aspect-[16/9] object-cover mb-6">
+                <img src="/assets/uploads/blogi/mh-metsa-hind.webp" alt="Metsa hinna kujunemine – puistu, tagavara ja boniteet" loading="lazy" class="w-full aspect-[16/9] object-cover mb-6">
                 <div class="flex items-center gap-3 mb-6 text-[11px] uppercase tracking-widest font-medium">
                     <span class="text-brand-green">Hindamine</span>
                                     </div>
@@ -185,7 +186,7 @@
                 </div>
             </a>
                         <a href="/metsasonastik" class="group block bg-[#fafcfa] p-8 md:p-12 hover:bg-brand-dark/[0.02] transition-colors relative">
-                <img src="/assets/uploads/blogi/mh-metsasonastik.webp" alt="" loading="lazy" class="w-full aspect-[16/9] object-cover mb-6">
+                <img src="/assets/uploads/blogi/mh-metsasonastik.webp" alt="Metsasõnastik – metsanduse mõisted selgeks" loading="lazy" class="w-full aspect-[16/9] object-cover mb-6">
                 <div class="flex items-center gap-3 mb-6 text-[11px] uppercase tracking-widest font-medium">
                     <span class="text-brand-green">Sõnastik</span>
                                     </div>
@@ -199,6 +200,7 @@
             </a>
                     </div>
 
+            <div class="tw-county-block" style="margin:3rem 0 3rem"><h2 class="text-2xl md:text-3xl font-serif mb-6 text-brand-dark">Metsa hind maakonniti 2024–2025</h2><p class="text-brand-dark/65 font-light mb-6 max-w-[640px]">Põhjalikud ülevaated iga maakonna metsamaa hindadest, tehingutest ja võrdlustest. <a class="text-brand-green" href="/kasulikud-lingid/">Kasulikud lingid (100+) →</a></p><div class="tw-cards"><a class="tw-card" href="/teadmised/metsa-hind-ida-virumaal/"><b>Metsa hind Ida-Virumaal</b><span class="tw-price" style="display:block">9 352 €/ha</span><small>mediaan 2025 · 19 tehingut · +19,9% vs 2024</small></a><a class="tw-card" href="/teadmised/metsa-hind-viljandimaal/"><b>Metsa hind Viljandimaal</b><span class="tw-price" style="display:block">8 517 €/ha</span><small>mediaan 2025 · 25 tehingut · −7,7% vs 2024</small></a><a class="tw-card" href="/teadmised/metsa-hind-tartumaal/"><b>Metsa hind Tartumaal</b><span class="tw-price" style="display:block">7 859 €/ha</span><small>mediaan 2025 · 41 tehingut · −3,4% vs 2024</small></a><a class="tw-card" href="/teadmised/metsa-hind-jogevamaal/"><b>Metsa hind Jõgevamaal</b><span class="tw-price" style="display:block">7 819 €/ha</span><small>mediaan 2025 · 45 tehingut · −5,8% vs 2024</small></a><a class="tw-card" href="/teadmised/metsa-hind-hiiumaal/"><b>Metsa hind Hiiumaal</b><span class="tw-price" style="display:block">7 269 €/ha</span><small>mediaan 2025 · 29 tehingut · +6,7% vs 2024</small></a><a class="tw-card" href="/teadmised/metsa-hind-harjumaal/"><b>Metsa hind Harjumaal</b><span class="tw-price" style="display:block">6 926 €/ha</span><small>mediaan 2025 · 34 tehingut · −1,5% vs 2024</small></a><a class="tw-card" href="/teadmised/metsa-hind-laane-virumaal/"><b>Metsa hind Lääne-Virumaal</b><span class="tw-price" style="display:block">6 304 €/ha</span><small>mediaan 2025 · 42 tehingut · +34,8% vs 2024</small></a><a class="tw-card" href="/teadmised/metsa-hind-vorumaal/"><b>Metsa hind Võrumaal</b><span class="tw-price" style="display:block">6 297 €/ha</span><small>mediaan 2025 · 27 tehingut · +9,6% vs 2024</small></a><a class="tw-card" href="/teadmised/metsa-hind-jarvamaal/"><b>Metsa hind Järvamaal</b><span class="tw-price" style="display:block">6 239 €/ha</span><small>mediaan 2025 · 43 tehingut · −7,8% vs 2024</small></a><a class="tw-card" href="/teadmised/metsa-hind-saaremaal/"><b>Metsa hind Saaremaal</b><span class="tw-price" style="display:block">6 221 €/ha</span><small>mediaan 2025 · 95 tehingut · −5,4% vs 2024</small></a><a class="tw-card" href="/teadmised/metsa-hind-parnumaal/"><b>Metsa hind Pärnumaal</b><span class="tw-price" style="display:block">6 066 €/ha</span><small>mediaan 2025 · 53 tehingut · −3,6% vs 2024</small></a><a class="tw-card" href="/teadmised/metsa-hind-raplamaal/"><b>Metsa hind Raplamaal</b><span class="tw-price" style="display:block">6 001 €/ha</span><small>mediaan 2025 · 41 tehingut · +10,9% vs 2024</small></a><a class="tw-card" href="/teadmised/metsa-hind-polvamaal/"><b>Metsa hind Põlvamaal</b><span class="tw-price" style="display:block">5 619 €/ha</span><small>mediaan 2025 · 14 tehingut · −29,2% vs 2024</small></a><a class="tw-card" href="/teadmised/metsa-hind-laanemaal/"><b>Metsa hind Läänemaal</b><span class="tw-price" style="display:block">5 516 €/ha</span><small>mediaan 2025 · 29 tehingut · −9,1% vs 2024</small></a><a class="tw-card" href="/teadmised/metsa-hind-valgamaal/"><b>Metsa hind Valgamaal</b><span class="tw-price" style="display:block">4 279 €/ha</span><small>mediaan 2025 · 11 tehingut · −43,4% vs 2024</small></a></div></div>
             <!--
               PENGO PUBLISHING. Do not delete the PENGO_ARTICLES marker comment below.
               Pengo articles are inserted in its place when Netlify builds the site.

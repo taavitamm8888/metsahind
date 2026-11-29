@@ -30,9 +30,14 @@
   <meta name="twitter:title" content="Põllumaa müük – ostame põllu- ja rohumaad valitud piirkondades üle Eesti | Titanwood">
   <meta name="twitter:description" content="Põllumaa müük: ostame haritavat põllumaad, rohumaad ja renditud maad valitud piirkondades üle Eesti. Vastus 48 tunni jooksul, tehing notaris.">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Põllumaa müük – ostame põllu- ja rohumaad valitud piirkondades üle Eesti | Titanwood","description":"Põllumaa müük: ostame haritavat põllumaad, rohumaad ja renditud maad valitud piirkondades üle Eesti. Vastus 48 tunni jooksul, tehing notaris.","url":"https://www.metsahind.com/pollumaa-muuk/","inLanguage":"et","isPartOf":{"@type":"WebSite","name":"Titanwood","url":"https://www.metsahind.com/"},"dateModified":"2026-11-16T12:00:00+02:00"}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.metsahind.com/"},{"@type":"ListItem","position":2,"name":"Põllumaa müük","item":"https://www.metsahind.com/pollumaa-muuk/"}]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Avaleht","item":"https://www.metsahind.com/"},{"@type":"ListItem","position":2,"name":"Põllumaa müük","item":"https://www.metsahind.com/pollumaa-muuk/"}]}</script>
+
+  <!-- tw-schema -->
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":["Organization","LocalBusiness"],"@id":"https://www.metsahind.com/#organization","name":"Titanwood","legalName":"Titanwood OÜ","alternateName":["Titanwood OÜ","Metsahind","metsahind.com"],"url":"https://www.metsahind.com/","logo":{"@type":"ImageObject","url":"https://www.metsahind.com/assets/uploads/titanwood-logo.png","width":1200,"height":227},"image":"https://www.metsahind.com/assets/uploads/og-metsahind.jpg","email":"info@titanwood.ee","telephone":"+3724440004","priceRange":"€€€","address":{"@type":"PostalAddress","streetAddress":"Teguri 37","addressLocality":"Tartu","addressRegion":"Tartu maakond","addressCountry":"EE"},"identifier":{"@type":"PropertyValue","propertyID":"Registrikood","value":"14096647"},"areaServed":{"@type":"Country","name":"Eesti"},"knowsAbout":["metsa hind","metsamaa ost","raieõigus","metsa hindamine","põllumaa ost","metsamajandamiskava"],"contactPoint":{"@type":"ContactPoint","contactType":"customer service","telephone":"+3724440004","email":"info@titanwood.ee","availableLanguage":["et","en"],"areaServed":"EE"},"sameAs":["https://ariregister.rik.ee/est/company/14096647"]}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Service","name":"Põllumaa ost","description":"Ostame aktiivseid ja söötis põllumaid üle Eesti. Tasuta hinnapakkumine.","serviceType":"Põllumaa ost","provider":{"@id":"https://www.metsahind.com/#organization"},"areaServed":{"@type":"Country","name":"Eesti"},"url":"https://www.metsahind.com/pollumaa-muuk/"}</script>
     <link rel="icon" href="/favicon.ico" sizes="48x48">
-    <link rel="icon" href="/assets/uploads/favicon_titanwood_192.png" type="image/png" sizes="192x192">    
+    <link rel="apple-touch-icon" href="/assets/uploads/apple-touch-icon.png">
+    <link rel="icon" href="/assets/uploads/titanwood-icon-192.png" type="image/png" sizes="192x192">    
 
     <!-- Google Fonts -->
 
@@ -53,6 +58,7 @@
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
     <link rel="stylesheet" href="/templates/metsahind/assets/style.css">
+    <link rel="stylesheet" href="/assets/titanwood-extra.css">
 
     
 
@@ -78,7 +84,7 @@
     <div class="absolute inset-0 bg-[#fafcfa]"></div>
     <div class="relative w-full lg:max-w-[75%] mx-auto px-6 h-16 flex items-center justify-between">
         <a href="/" class="flex items-center gap-3 group">
-                            <span class="text-xl font-serif font-bold tracking-tight text-brand-dark">Titanwood</span>
+                            <img src="/assets/uploads/titanwood-logo-600.webp" alt="Titanwood OÜ logo" class="tw-logo" width="600" height="114">
                     </a>
 
         <!-- Desktop nav -->
@@ -89,6 +95,8 @@
                     Põllumaa müük                </a>
                             <a href="/metsa-majandamine/" class="transition-colors text-brand-dark/85 hover:text-brand-green">
                     Metsa majandamine                </a>
+                            <a href="/metsa-hind/" class="transition-colors text-brand-dark/85 hover:text-brand-green">
+                    Metsa hind                </a>
                             <a href="/teadmised/" class="transition-colors text-brand-dark/85 hover:text-brand-green">
                     Teadmised                </a>
                             <a href="/kkk/" class="transition-colors text-brand-dark/85 hover:text-brand-green">
@@ -116,6 +124,8 @@
                     Põllumaa müük                </a>
                             <a href="/metsa-majandamine/" class="py-3 border-b border-brand-dark/5 transition-colors text-brand-dark/85 hover:text-brand-green">
                     Metsa majandamine                </a>
+                            <a href="/metsa-hind/" class="py-3 border-b border-brand-dark/5 transition-colors text-brand-dark/85 hover:text-brand-green">
+                    Metsa hind                </a>
                             <a href="/teadmised/" class="py-3 border-b border-brand-dark/5 transition-colors text-brand-dark/85 hover:text-brand-green">
                     Teadmised                </a>
                             <a href="/kkk/" class="py-3 border-b border-brand-dark/5 transition-colors text-brand-dark/85 hover:text-brand-green">
@@ -484,6 +494,8 @@
 
             <nav class="flex flex-wrap items-center gap-x-6 gap-y-2" aria-label="Jaluse lisalingid">
                 <a href="/teadmised/" class="hover:text-brand-dark transition-colors">Teadmised</a>
+                <a href="/metsa-hind/#maakonnad" class="hover:text-brand-dark transition-colors">Metsa hind maakonniti</a>
+                <a href="/kasulikud-lingid/" class="hover:text-brand-dark transition-colors">Kasulikud lingid</a>
                 <a href="/kkk/" class="hover:text-brand-dark transition-colors">KKK</a>
                 <a href="/kontakt/" class="hover:text-brand-dark transition-colors">Kontakt</a>
             </nav>
