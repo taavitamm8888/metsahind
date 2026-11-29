@@ -95,7 +95,7 @@ a.bg-brand-green.uppercase:active{transform:translateY(3px);box-shadow:0 2px 0 #
 
 /* ===== v2: suurem logo, 3D menüü, alamlehtede hero-pildid, piltide 3D ===== */
 .tw-logo{height:36px;transition:transform .35s cubic-bezier(.16,1,.3,1),filter .35s}
-@media (min-width:768px){.tw-logo{height:44px}}
+@media (min-width:768px){.tw-logo{height:52px}}
 .cms-navbar a:hover .tw-logo{transform:perspective(500px) rotateX(8deg) translateY(-2px) scale(1.04);filter:drop-shadow(0 6px 10px rgba(0,90,30,.25))}
 .cms-navbar .h-16{height:4.5rem}
 @media (min-width:768px){
