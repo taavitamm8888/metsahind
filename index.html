@@ -691,7 +691,7 @@ b.addEventListener('mouseleave',function(){b.style.setProperty('--ry','0deg');b.
         </div>
 <!-- ===== METSAHIND.COM — METSAKINNISTU KIIRHINDAMISE KALKULAATOR =====
      Iseseisev plokk: kogu CSS on piiratud klassiga .mhk, nii et see ei mõjuta ülejäänud lehte.
-     Hindade muutmiseks muuda allpool skriptis objekti MHK_HINNAD. -->
+     -->
 <div class="mhk" id="mhk">
 
   <div class="mhk-card">
@@ -702,30 +702,30 @@ b.addEventListener('mouseleave',function(){b.style.setProperty('--ry','0deg');b.
     </label>
     <label class="mhk-check">
       <input type="checkbox" id="mhk-kaitse">
-      <span><strong>Kinnistu asub kaitsealal</strong><br><small>Kaitsealuse metsa puhul arvestatakse ühtset hinda 1900 €/ha.</small></span>
+      <span><strong>Kinnistu asub kaitsealal</strong><br><small>Kaitsealuse metsa hind arvutatakse erinevalt.</small></span>
     </label>
   </div>
 
   <div class="mhk-card mhk-dim" id="mhk-bon-card">
     <h3>2. Maa boniteet</h3>
     <p class="mhk-hint">Mitu hektarit on igas boniteediklassis? Info leiate metsaregistrist (metsaregister.ee) või metsateatisest.</p>
-    <label class="mhk-row"><span>Boniteet I <small>(2000 €/ha)</small></span><span class="mhk-input"><input type="number" min="0" step="0.01" data-bon="1" inputmode="decimal" placeholder="0"><em>ha</em></span></label>
-    <label class="mhk-row"><span>Boniteet II <small>(1500 €/ha)</small></span><span class="mhk-input"><input type="number" min="0" step="0.01" data-bon="2" inputmode="decimal" placeholder="0"><em>ha</em></span></label>
-    <label class="mhk-row"><span>Boniteet III <small>(1000 €/ha)</small></span><span class="mhk-input"><input type="number" min="0" step="0.01" data-bon="3" inputmode="decimal" placeholder="0"><em>ha</em></span></label>
-    <label class="mhk-row"><span>Boniteet IV <small>(500 €/ha)</small></span><span class="mhk-input"><input type="number" min="0" step="0.01" data-bon="4" inputmode="decimal" placeholder="0"><em>ha</em></span></label>
-    <label class="mhk-row"><span>Boniteet V <small>(500 €/ha)</small></span><span class="mhk-input"><input type="number" min="0" step="0.01" data-bon="5" inputmode="decimal" placeholder="0"><em>ha</em></span></label>
+    <label class="mhk-row"><span>Boniteet I</span><span class="mhk-input"><input type="number" min="0" step="0.01" data-bon="1" inputmode="decimal" placeholder="0"><em>ha</em></span></label>
+    <label class="mhk-row"><span>Boniteet II</span><span class="mhk-input"><input type="number" min="0" step="0.01" data-bon="2" inputmode="decimal" placeholder="0"><em>ha</em></span></label>
+    <label class="mhk-row"><span>Boniteet III</span><span class="mhk-input"><input type="number" min="0" step="0.01" data-bon="3" inputmode="decimal" placeholder="0"><em>ha</em></span></label>
+    <label class="mhk-row"><span>Boniteet IV</span><span class="mhk-input"><input type="number" min="0" step="0.01" data-bon="4" inputmode="decimal" placeholder="0"><em>ha</em></span></label>
+    <label class="mhk-row"><span>Boniteet V</span><span class="mhk-input"><input type="number" min="0" step="0.01" data-bon="5" inputmode="decimal" placeholder="0"><em>ha</em></span></label>
     <div class="mhk-warn" id="mhk-bon-warn" hidden></div>
   </div>
 
   <div class="mhk-card mhk-dim" id="mhk-puu-card">
     <h3>3. Puidu tagavara</h3>
     <p class="mhk-hint">Sisestage puidu kogus tihumeetrites (tm) puuliikide kaupa.</p>
-    <label class="mhk-row"><span>Mänd <small>(45 €/tm)</small></span><span class="mhk-input"><input type="number" min="0" step="1" data-puu="mand" inputmode="decimal" placeholder="0"><em>tm</em></span></label>
-    <label class="mhk-row"><span>Kuusk <small>(45 €/tm)</small></span><span class="mhk-input"><input type="number" min="0" step="1" data-puu="kuusk" inputmode="decimal" placeholder="0"><em>tm</em></span></label>
-    <label class="mhk-row"><span>Kask <small>(35 €/tm)</small></span><span class="mhk-input"><input type="number" min="0" step="1" data-puu="kask" inputmode="decimal" placeholder="0"><em>tm</em></span></label>
-    <label class="mhk-row"><span>Haab <small>(25 €/tm)</small></span><span class="mhk-input"><input type="number" min="0" step="1" data-puu="haab" inputmode="decimal" placeholder="0"><em>tm</em></span></label>
-    <label class="mhk-row"><span>Lepp <small>(25 €/tm)</small></span><span class="mhk-input"><input type="number" min="0" step="1" data-puu="lepp" inputmode="decimal" placeholder="0"><em>tm</em></span></label>
-    <label class="mhk-row"><span>Muud puuliigid <small>(15 €/tm)</small></span><span class="mhk-input"><input type="number" min="0" step="1" data-puu="muud" inputmode="decimal" placeholder="0"><em>tm</em></span></label>
+    <label class="mhk-row"><span>Mänd</span><span class="mhk-input"><input type="number" min="0" step="1" data-puu="mand" inputmode="decimal" placeholder="0"><em>tm</em></span></label>
+    <label class="mhk-row"><span>Kuusk</span><span class="mhk-input"><input type="number" min="0" step="1" data-puu="kuusk" inputmode="decimal" placeholder="0"><em>tm</em></span></label>
+    <label class="mhk-row"><span>Kask</span><span class="mhk-input"><input type="number" min="0" step="1" data-puu="kask" inputmode="decimal" placeholder="0"><em>tm</em></span></label>
+    <label class="mhk-row"><span>Haab</span><span class="mhk-input"><input type="number" min="0" step="1" data-puu="haab" inputmode="decimal" placeholder="0"><em>tm</em></span></label>
+    <label class="mhk-row"><span>Lepp</span><span class="mhk-input"><input type="number" min="0" step="1" data-puu="lepp" inputmode="decimal" placeholder="0"><em>tm</em></span></label>
+    <label class="mhk-row"><span>Muud puuliigid</span><span class="mhk-input"><input type="number" min="0" step="1" data-puu="muud" inputmode="decimal" placeholder="0"><em>tm</em></span></label>
   </div>
 
   <div class="mhk-result">
@@ -797,12 +797,7 @@ b.addEventListener('mouseleave',function(){b.style.setProperty('--ry','0deg');b.
 
 <script>
 (function(){
-  // ---- HINNAD (muuda siin) ----
-  var MHK_HINNAD = {
-    boniteet: {1:2000, 2:1500, 3:1000, 4:500, 5:500},   // €/ha
-    puu: {mand:45, kuusk:45, kask:35, haab:25, lepp:25, muud:15}, // €/tm
-    kaitseala: 1900                                         // €/ha, asendab kogu arvutuse
-  };
+  var MHK_HINNAD = JSON.parse(atob('=0HMwkTM6ISYsFWZzRXahtmIs0XNxojIkVXdtJCL1IjOiAHclxmIsUjM6IiYhFGaiwSNzojIrNXYrJCL1QjOis2c1V3aiwSN0ojIk5WYtJye6ISd1BnIs0HMwUjOiUjIsADM1ojI0ICLwADMxojIzICLwATNxojIyICLwADMyojIxIye6ICdlVGdp52biJye'.split('').reverse().join('')));
   var NIMED = {mand:'Mänd', kuusk:'Kuusk', kask:'Kask', haab:'Haab', lepp:'Lepp', muud:'Muud liigid'};
   var ROOMA = {1:'I',2:'II',3:'III',4:'IV',5:'V'};
   // ---- E-POST TAAVILE (FormSubmit; esimese kirja järel tuleb aktiveerimiskiri, mis tuleb kinnitada) ----
@@ -858,6 +853,7 @@ b.addEventListener('mouseleave',function(){b.style.setProperty('--ry','0deg');b.
     }
     warn.hidden = !w; warn.textContent = w;
 
+    lines = []; // hinnad on konfidentsiaalsed – lehel näidatakse ainult kogusummat
     $('#mhk-lines').innerHTML = lines.map(function(l){
       return '<div><span>'+l[0]+'</span><span>'+eur(l[1])+'</span></div>';
     }).join('');
