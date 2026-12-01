@@ -890,6 +890,27 @@ b.addEventListener('mouseleave',function(){b.style.setProperty('--ry','0deg');b.
     });
   });
 
+  // ---- IGA ARVUTUS TAAVI POSTKASTI (Netlify vorm "kalkulaator") ----
+  // Saadab arvutuse, kui kasutaja on 5 s sisestamise lõpetanud; sama arvutust ei saadeta kaks korda.
+  var viimane='', saadetud=0, taimer=null;
+  function saadaArvutus(){
+    if(saadetud>=10) return;
+    var k=kokkuvote().replace('KALKULAATORI PÄRING (metsahind.com esileht)','KALKULAATORI ARVUTUS (kontakti ei jäetud)');
+    var t=$('#mhk-total').textContent;
+    if(t==='0 €' || k===viimane) return;
+    viimane=k; saadetud++;
+    var fd=new FormData(); fd.set('form-name','kalkulaator'); fd.set('hinnang',t); fd.set('andmed',k);
+    try{ fetch('/',{method:'POST',body:new URLSearchParams(fd),keepalive:true}).catch(function(){}); }catch(x){}
+  }
+  root.addEventListener('input',function(e){
+    if(e.target.closest('#mhk-form')) return;
+    clearTimeout(taimer); taimer=setTimeout(saadaArvutus,5000);
+  });
+  root.addEventListener('change',function(e){
+    if(e.target.id==='mhk-kaitse'){ clearTimeout(taimer); taimer=setTimeout(saadaArvutus,5000); }
+  });
+  window.addEventListener('pagehide',function(){ if(taimer){ clearTimeout(taimer); saadaArvutus(); } });
+
   root.addEventListener('input', arvuta);
   root.addEventListener('change', arvuta);
   arvuta();
@@ -1140,6 +1161,7 @@ b.addEventListener('mouseleave',function(){b.style.setProperty('--ry','0deg');b.
 
     
 
+<form name="kalkulaator" method="POST" data-netlify="true" netlify-honeypot="website" hidden aria-hidden="true"><input type="hidden" name="form-name" value="kalkulaator"><input type="text" name="website"><input type="text" name="hinnang"><textarea name="andmed"></textarea></form>
 <form name="linnakinnisvara-kontakt" method="POST" data-netlify="true" netlify-honeypot="veeb" hidden aria-hidden="true"><input type="hidden" name="form-name" value="linnakinnisvara-kontakt"><input type="text" name="veeb"><input type="text" name="nimi"><input type="email" name="email"><input type="text" name="telefon"><input type="text" name="teema"><textarea name="sonum"></textarea></form>
 <script defer src="/assets/titanwood-fx.js"></script>
 </body>
