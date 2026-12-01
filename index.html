@@ -730,25 +730,28 @@ b.addEventListener('mouseleave',function(){b.style.setProperty('--ry','0deg');b.
 
   <div class="mhk-result">
     <div class="mhk-lines" id="mhk-lines"></div>
-    <div class="mhk-total">
-      <span>Hinnanguline väärtus</span>
-      <strong id="mhk-total">0 €</strong>
+    <div class="mhk-lock" id="mhk-lock"><strong>Teie metsa hinnang on arvutatud</strong><br>Hinnangu nägemiseks sisestage allpool oma nimi ja telefon.</div>
+    <div id="mhk-reveal" hidden>
+      <div class="mhk-total">
+        <span>Hinnanguline väärtus</span>
+        <strong id="mhk-total">0 €</strong>
+      </div>
+      <p class="mhk-perha" id="mhk-perha"></p>
     </div>
-    <p class="mhk-perha" id="mhk-perha"></p>
     <p class="mhk-note">Tegemist on ligikaudse kiirhinnanguga. Lõplik hind sõltub ka asukohast, ligipääsust, raievanusest, metsa kvaliteedist ja kitsendustest. Täpse pakkumise teeme Teile tasuta ja kohustuseta.</p>
     <form class="mhk-form" id="mhk-form" novalidate>
-      <h3>Soovite täpset hinnapakkumist?</h3>
-      <p>Jätke oma kontakt – saadame kalkulaatori andmed koos päringuga meie metsaspetsialistile. Hindamine on tasuta ja kohustuseta.</p>
+      <h3>Vaadake oma metsa hinnangut</h3>
+      <p>Sisestage oma kontakt – näitame hinnangut kohe ja meie metsaspetsialist saab teha Teile täpse pakkumise. Tasuta ja kohustuseta.</p>
       <div class="mhk-hp" aria-hidden="true"><input type="text" name="website" tabindex="-1" autocomplete="off"></div>
       <label>Nimi *<input type="text" name="name" autocomplete="name" required></label>
       <label>Telefon *<input type="tel" name="phone" autocomplete="tel" inputmode="tel" required></label>
       <label>E-post<input type="email" name="email" autocomplete="email"></label>
       <label>Katastritunnus <small>(kui teate)</small><input type="text" name="cadastral" placeholder="nt 12345:001:0010"></label>
       <div class="mhk-err" id="mhk-err" hidden></div>
-      <button type="submit" class="mhk-btn">Saada päring</button>
+      <button type="submit" class="mhk-btn">Näita hinnangut</button>
       <a class="mhk-tel" href="tel:+3724440004">või helistage: +372 444 0004</a>
     </form>
-    <div class="mhk-done" id="mhk-done" hidden><strong>Aitäh! Teie päring on saadetud.</strong><br>Võtame Teiega peagi ühendust. Kiiremaks vastuseks helistage +372 444 0004.</div>
+    <div class="mhk-done" id="mhk-done" hidden><strong>Aitäh! Teie andmed jõudsid meieni.</strong><br>Võtame Teiega peagi ühendust täpse pakkumisega. Kiiremaks vastuseks helistage +372 444 0004.</div>
   </div>
 </div>
 
@@ -791,6 +794,7 @@ b.addEventListener('mouseleave',function(){b.style.setProperty('--ry','0deg');b.
 .mhk-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 .mhk-err{background:#fff1f0;color:#8a1f17;border-radius:8px;padding:9px 12px;font-size:.9em;margin-bottom:10px}
 .mhk-tel{display:block;text-align:center;color:#fff;opacity:.85;margin-top:10px;font-size:.9em}
+.mhk-lock{background:rgba(255,255,255,.1);border:1px dashed rgba(255,255,255,.45);border-radius:10px;padding:14px 16px;text-align:center;font-size:.95em}
 .mhk-done{background:#fff;color:var(--g);border-radius:10px;padding:16px;text-align:center;margin-top:6px}
 @media(max-width:480px){.mhk-row{flex-wrap:wrap}.mhk-input input{width:96px}.mhk-total strong{font-size:1.5em}}
 </style>
@@ -811,6 +815,7 @@ b.addEventListener('mouseleave',function(){b.style.setProperty('--ry','0deg');b.
   }
 
   var root = document.getElementById('mhk');
+  var summa = 0, jagaja = 0, lahti = false;
   if(!root) return;
   var $ = function(s){return root.querySelector(s)};
   var num = function(el){var v=parseFloat(String(el.value).replace(',','.'));return isFinite(v)&&v>0?v:0};
@@ -857,9 +862,12 @@ b.addEventListener('mouseleave',function(){b.style.setProperty('--ry','0deg');b.
     $('#mhk-lines').innerHTML = lines.map(function(l){
       return '<div><span>'+l[0]+'</span><span>'+eur(l[1])+'</span></div>';
     }).join('');
-    $('#mhk-total').textContent = eur(total);
-    var jag = ha || bonHa;
-    $('#mhk-perha').textContent = (total && jag) ? '≈ '+eur(total/jag)+' / ha' : '';
+    summa = total; jagaja = ha || bonHa;
+    if(lahti){
+      var lo=Math.floor(total*0.92/1000)*1000, hi=Math.ceil(total*1.08/1000)*1000;
+      $('#mhk-total').textContent = total ? eur(lo)+' – '+eur(hi) : '0 €';
+      $('#mhk-perha').textContent = (total && jagaja) ? '≈ '+eur(lo/jagaja)+' – '+eur(hi/jagaja)+' / ha' : '';
+    }
   }
 
   // ---- PÄRINGUVORM (Netlify Forms, sama vorm "kontakt" mis kontaktilehel) ----
@@ -869,9 +877,10 @@ b.addEventListener('mouseleave',function(){b.style.setProperty('--ry','0deg');b.
     if($('#mhk-kaitse').checked) r.push('Kaitseala: JAH');
     root.querySelectorAll('[data-bon]').forEach(function(i){var v=num(i); if(v) r.push('Boniteet '+ROOMA[i.getAttribute('data-bon')]+': '+fmt(v)+' ha');});
     root.querySelectorAll('[data-puu]').forEach(function(i){var v=num(i); if(v) r.push(NIMED[i.getAttribute('data-puu')]+': '+fmt(v)+' tm');});
-    r.push('Kalkulaatori hinnang: '+$('#mhk-total').textContent+' '+$('#mhk-perha').textContent);
+    r.push('Kalkulaatori hinnang (täpne): '+eur(summa)+(jagaja?' ≈ '+eur(summa/jagaja)+' / ha':''));
     return r.join('\n');
   }
+  function avaHinnang(){ lahti=true; $('#mhk-lock').hidden=true; $('#mhk-reveal').hidden=false; arvuta(); }
   var form=$('#mhk-form');
   form.addEventListener('submit',function(e){
     e.preventDefault();
@@ -888,10 +897,11 @@ b.addEventListener('mouseleave',function(){b.style.setProperty('--ry','0deg');b.
     var btn=form.querySelector('button'); btn.disabled=true; btn.textContent='Saadan…';
     fetch('/',{method:'POST',body:fd}).then(function(r){
       if(!r.ok) throw 0;
-      form.hidden=true; $('#mhk-done').hidden=false;
+      form.hidden=true; $('#mhk-done').hidden=false; avaHinnang();
       if(window.gtag) try{gtag('event','generate_lead',{form:'kalkulaator'})}catch(x){}
     }).catch(function(){
-      btn.disabled=false; btn.textContent='Saada päring';
+      btn.disabled=false; btn.textContent='Näita hinnangut';
+      avaHinnang();
       err.textContent='Päringut ei õnnestunud saata. Palun proovige uuesti või helistage +372 444 0004.'; err.hidden=false;
     });
   });
@@ -902,8 +912,8 @@ b.addEventListener('mouseleave',function(){b.style.setProperty('--ry','0deg');b.
   function saadaArvutus(){
     if(saadetud>=10) return;
     var k=kokkuvote().replace('KALKULAATORI PÄRING (metsahind.com esileht)','KALKULAATORI ARVUTUS (kontakti ei jäetud)');
-    var t=$('#mhk-total').textContent;
-    if(t==='0 €' || k===viimane) return;
+    var t=eur(summa);
+    if(!summa || k===viimane) return;
     viimane=k; saadetud++;
     var fd=new FormData(); fd.set('form-name','kalkulaator'); fd.set('hinnang',t); fd.set('andmed',k);
     try{ fetch('/',{method:'POST',body:new URLSearchParams(fd),keepalive:true}).catch(function(){}); }catch(x){}
