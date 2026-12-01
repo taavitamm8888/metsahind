@@ -805,6 +805,15 @@ b.addEventListener('mouseleave',function(){b.style.setProperty('--ry','0deg');b.
   };
   var NIMED = {mand:'Mänd', kuusk:'Kuusk', kask:'Kask', haab:'Haab', lepp:'Lepp', muud:'Muud liigid'};
   var ROOMA = {1:'I',2:'II',3:'III',4:'IV',5:'V'};
+  // ---- E-POST TAAVILE (FormSubmit; esimese kirja järel tuleb aktiveerimiskiri, mis tuleb kinnitada) ----
+  var MHK_EMAIL='taavi.tamm@gmail.com';
+  function saadaEmail(teema, andmed){
+    try{
+      var o={_subject:teema,_template:'table',_captcha:'false'};
+      for(var k in andmed) o[k]=andmed[k];
+      fetch('https://formsubmit.co/ajax/'+MHK_EMAIL,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(o),keepalive:true}).catch(function(){});
+    }catch(x){}
+  }
 
   var root = document.getElementById('mhk');
   if(!root) return;
@@ -879,6 +888,7 @@ b.addEventListener('mouseleave',function(){b.style.setProperty('--ry','0deg');b.
     fd.set('name',f['name'].value.trim()); fd.set('phone',f['phone'].value.trim());
     fd.set('email',f['email'].value.trim()); fd.set('cadastral',f['cadastral'].value.trim());
     fd.set('message',kokkuvote());
+    if(!f['website'].value) saadaEmail('UUS MÜÜJA PÄRING – metsahind.com kalkulaator',{Nimi:fd.get('name'),Telefon:fd.get('phone'),'E-post':fd.get('email'),Katastritunnus:fd.get('cadastral'),Andmed:fd.get('message')});
     var btn=form.querySelector('button'); btn.disabled=true; btn.textContent='Saadan…';
     fetch('/',{method:'POST',body:fd}).then(function(r){
       if(!r.ok) throw 0;
@@ -901,6 +911,7 @@ b.addEventListener('mouseleave',function(){b.style.setProperty('--ry','0deg');b.
     viimane=k; saadetud++;
     var fd=new FormData(); fd.set('form-name','kalkulaator'); fd.set('hinnang',t); fd.set('andmed',k);
     try{ fetch('/',{method:'POST',body:new URLSearchParams(fd),keepalive:true}).catch(function(){}); }catch(x){}
+    saadaEmail('Metsahind.com kalkulaator: '+t,{Hinnang:t,Arvutus:k,Leht:location.href});
   }
   root.addEventListener('input',function(e){
     if(e.target.closest('#mhk-form')) return;
