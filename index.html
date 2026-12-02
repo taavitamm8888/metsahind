@@ -747,6 +747,7 @@ b.addEventListener('mouseleave',function(){b.style.setProperty('--ry','0deg');b.
       <label>Telefon *<input type="tel" name="phone" autocomplete="tel" inputmode="tel" required></label>
       <label>E-post<input type="email" name="email" autocomplete="email"></label>
       <label>Katastritunnus <small>(kui teate)</small><input type="text" name="cadastral" placeholder="nt 12345:001:0010"></label>
+      <label class="mhk-only"><input type="checkbox" name="ainult_hind" id="mhk-ainult"><span>Soovin ainult hinnainfot – kinnistu ega raieõiguse müügist ma praegu huvitatud ei ole</span></label>
       <div class="mhk-err" id="mhk-err" hidden></div>
       <button type="submit" class="mhk-btn">Näita hinnangut</button>
       <a class="mhk-tel" href="tel:+3724440004">või helistage: +372 444 0004</a>
@@ -770,6 +771,8 @@ b.addEventListener('mouseleave',function(){b.style.setProperty('--ry','0deg');b.
 .mhk-input input{width:110px;padding:9px 10px;font-size:16px;border:1px solid var(--b);border-radius:8px;text-align:right;font-family:inherit;background:#fbfdfb}
 .mhk-input input:focus{outline:2px solid var(--g2);outline-offset:0;border-color:var(--g2)}
 .mhk-input em{font-style:normal;color:var(--m);width:22px;font-size:.9em}
+.mhk-only{display:flex!important;gap:10px;align-items:flex-start;margin:4px 0 12px;font-size:.88em;cursor:pointer}
+.mhk-only input{width:20px!important;height:20px;margin:1px 0 0!important;flex:none;accent-color:#fff}
 .mhk-check{display:flex;gap:10px;align-items:flex-start;margin:12px 0 8px;padding:12px;background:var(--l);border-radius:8px;cursor:pointer}
 .mhk-check input{width:20px;height:20px;margin-top:2px;accent-color:var(--g);flex-shrink:0}
 .mhk-check small{color:var(--m)}
@@ -885,7 +888,8 @@ b.addEventListener('mouseleave',function(){b.style.setProperty('--ry','0deg');b.
     fd.set('form-name','kontakt'); fd.set('website',f['website'].value);
     fd.set('name',f['name'].value.trim()); fd.set('phone',f['phone'].value.trim());
     fd.set('email',f['email'].value.trim()); fd.set('cadastral',f['cadastral'].value.trim());
-    fd.set('message',kokkuvote());
+    var ainult=$('#mhk-ainult').checked;
+    fd.set('message',(ainult?'*** AINULT HINNAINFO – müügist (kinnistu/raie) ei ole huvitatud ***\n':'*** SOOVIB MÜÜGIPAKKUMIST ***\n')+kokkuvote());
     var btn=form.querySelector('button'); btn.disabled=true; btn.textContent='Saadan…';
     fetch('/',{method:'POST',body:fd}).then(function(r){
       if(!r.ok) throw 0;
