@@ -893,7 +893,7 @@ b.addEventListener('mouseleave',function(){b.style.setProperty('--ry','0deg');b.
     var btn=form.querySelector('button'); btn.disabled=true; btn.textContent='Saadan…';
     fetch('/',{method:'POST',body:fd}).then(function(r){
       if(!r.ok) throw 0;
-      form.hidden=true; $('#mhk-done').hidden=false; avaHinnang();
+      form.hidden=true; if(ainult) $('#mhk-done').innerHTML='<strong>Aitäh! Teie hinnang on näha ülal.</strong><br>Kui soovite hiljem täpset hinnapakkumist, helistage +372 444 0004.'; $('#mhk-done').hidden=false; avaHinnang();
       if(window.gtag) try{gtag('event','generate_lead',{form:'kalkulaator'})}catch(x){}
     }).catch(function(){
       btn.disabled=false; btn.textContent='Näita hinnangut';
