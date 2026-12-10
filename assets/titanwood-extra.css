@@ -120,3 +120,26 @@ a.bg-brand-green.uppercase:active{transform:translateY(3px);box-shadow:0 2px 0 #
 .tw-tilt{transition:transform .45s cubic-bezier(.16,1,.3,1),box-shadow .45s;transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg)) translateZ(var(--tz,0px));will-change:transform}
 .tw-tilt.is-tilting{--tz:0px;box-shadow:0 26px 50px -18px rgba(8,30,15,.45);transition:transform .12s linear,box-shadow .45s}
 @media (prefers-reduced-motion:reduce){.tw-shero__img{animation:none}.tw-tilt,.cms-navbar nav a{transition:none!important;transform:none!important}}
+
+/* ===== v3 (2026-12-10): päise menüü alati ühel real, logo ei jää kokku surutud =====
+   Varem: 768-1919 px laiusel murdusid menüü tekstid kahele reale ja logo kõrval polnud ruumi.
+   Nüüd: lai ekraan = menüü ühel real; kitsam kui 1280 px = hamburger-menüü (nagu mobiilis). */
+.cms-navbar nav a{white-space:nowrap}
+.cms-navbar .tw-logo{flex-shrink:0;max-width:none}
+.cms-navbar nav.md\:flex{flex-shrink:0}
+@media (min-width:768px) and (max-width:1279.98px){
+ .cms-navbar nav.md\:flex{display:none!important}
+ .cms-navbar button.md\:hidden{display:inline-flex!important}
+ .cms-navbar div.md\:hidden{display:block}
+}
+@media (min-width:1280px){
+ .cms-navbar .lg\:max-w-\[75\%\],.tw-hero__inner{max-width:max(75%,1200px)}
+}
+@media (min-width:1280px) and (max-width:1535.98px){
+ .cms-navbar nav.md\:flex{gap:1.5rem}
+ .cms-navbar .tw-logo{height:46px}
+}
+/* Esilehe teine (valge) logo kordas päise logo ja jäi päise alla kokku surutuks: peidetud.
+   Sisu algab nüüd päise alt, mitte selle tagant. */
+.tw-hero-logo{display:none!important}
+.tw-hero__inner{padding-top:4.5rem}
