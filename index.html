@@ -749,7 +749,7 @@ b.addEventListener('mouseleave',function(){b.style.setProperty('--ry','0deg');b.
       <label>Katastritunnus <small>(kui teate)</small><input type="text" name="cadastral" placeholder="nt 12345:001:0010"></label>
       <label class="mhk-only"><input type="checkbox" name="ainult_hind" id="mhk-ainult"><span>Soovin ainult hinnainfot: kinnistu ega raieõiguse müügist ma praegu huvitatud ei ole</span></label>
       <div class="mhk-err" id="mhk-err" hidden></div>
-      <button type="submit" class="mhk-btn">Näita hinnangut</button>
+      <p class="privaatsus-noustumus" style="font-size:13px;opacity:.8;margin:8px 0 0">Päringut saates nõustute, et töötleme Teie andmeid vastavalt <a href="/privaatsus/" style="text-decoration:underline">privaatsuspoliitikale</a>.</p><button type="submit" class="mhk-btn">Näita hinnangut</button>
       <a class="mhk-tel" href="tel:+3724440004">või helistage: +372 444 0004</a>
     </form>
     <div class="mhk-done" id="mhk-done" hidden><strong>Aitäh! Teie andmed jõudsid meieni.</strong><br>Võtame Teiega peagi ühendust täpse pakkumisega. Kiiremaks vastuseks helistage +372 444 0004.</div>
@@ -1140,7 +1140,7 @@ b.addEventListener('mouseleave',function(){b.style.setProperty('--ry','0deg');b.
                 <a href="/kasulikud-lingid/" class="hover:text-brand-dark transition-colors">Kasulikud lingid</a>
                 <a href="/kkk/" class="hover:text-brand-dark transition-colors">KKK</a>
                 <a href="/kontakt/" class="hover:text-brand-dark transition-colors">Kontakt</a>
-            </nav>
+            <a href="/privaatsus/" class="hover:text-brand-dark transition-colors">Privaatsuspoliitika</a> </nav>
 
             
 
@@ -1174,7 +1174,7 @@ b.addEventListener('mouseleave',function(){b.style.setProperty('--ry','0deg');b.
     
 
 <form name="kalkulaator" method="POST" data-netlify="true" netlify-honeypot="website" hidden aria-hidden="true"><input type="hidden" name="form-name" value="kalkulaator"><input type="text" name="website"><input type="text" name="hinnang"><textarea name="andmed"></textarea></form>
-<form name="linnakinnisvara-kontakt" method="POST" data-netlify="true" netlify-honeypot="veeb" hidden aria-hidden="true"><input type="hidden" name="form-name" value="linnakinnisvara-kontakt"><input type="text" name="veeb"><input type="text" name="nimi"><input type="email" name="email"><input type="text" name="telefon"><input type="text" name="teema"><textarea name="sonum"></textarea></form>
+<form name="linnakinnisvara-kontakt" method="POST" data-netlify="true" netlify-honeypot="veeb" hidden aria-hidden="true"><input type="hidden" name="form-name" value="linnakinnisvara-kontakt"><input type="text" name="veeb"><input type="text" name="nimi"><input type="email" name="email"><input type="text" name="telefon"><input type="text" name="teema"><textarea name="sonum"></textarea><p class="privaatsus-noustumus" style="font-size:13px;opacity:.8;margin:8px 0 0">Päringut saates nõustute, et töötleme Teie andmeid vastavalt <a href="/privaatsus/" style="text-decoration:underline">privaatsuspoliitikale</a>.</p></form>
 <script defer src="/assets/titanwood-fx.js"></script>
 </body>
 
