@@ -49,6 +49,9 @@ let injected = 0,
 const missingHead = [];
 
 for await (const file of htmlFiles(root)) {
+  // Google Search Console'i kinnitusfail (google<kood>.html) peab jääma täpselt
+  // Google'i antud kujule: sinna analüütikat ei lisata.
+  if (/^google[0-9a-f]+\.html$/.test(path.basename(file))) continue;
   const html = await readFile(file, 'utf8');
   if (html.includes(MARKER)) {
     skipped++;
