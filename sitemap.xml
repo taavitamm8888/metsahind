@@ -3,7 +3,7 @@
      generates at build time. Do not add article URLs here and never name this
      file pengo-sitemap.xml (the Pengo build refuses to overwrite it). -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://www.metsahind.com/</loc><lastmod>2026-11-15</lastmod></url>
+  <url><loc>https://www.metsahind.com/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://www.metsahind.com/metsa-muuk/</loc><lastmod>2026-11-16</lastmod></url>
   <url><loc>https://www.metsahind.com/raieoigus/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://www.metsahind.com/metsa-hind/</loc><lastmod>2026-11-29</lastmod></url>
@@ -15,22 +15,23 @@
   <url><loc>https://www.metsahind.com/kontakt/</loc><lastmod>2026-11-15</lastmod></url>
   <url><loc>https://www.metsahind.com/teadmised/</loc></url>
   <url><loc>https://www.metsahind.com/kasulikud-lingid/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-harjumaal/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-hiiumaal/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-ida-virumaal/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-jogevamaal/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-jarvamaal/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-laanemaal/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-laane-virumaal/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-polvamaal/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-parnumaal/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-raplamaal/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-saaremaal/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-tartumaal/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-valgamaal/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-viljandimaal/</loc><lastmod>2026-11-29</lastmod></url>
-  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-vorumaal/</loc><lastmod>2026-11-29</lastmod></url>
+  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-harjumaal/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-hiiumaal/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-ida-virumaal/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-jogevamaal/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-jarvamaal/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-laanemaal/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-laane-virumaal/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-polvamaal/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-parnumaal/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-raplamaal/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-saaremaal/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-tartumaal/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-valgamaal/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-viljandimaal/</loc><lastmod>2026-12-18</lastmod></url>
+  <url><loc>https://www.metsahind.com/teadmised/metsa-hind-vorumaal/</loc><lastmod>2026-12-18</lastmod></url>
   <url><loc>https://www.metsahind.com/teadmised/raieoiguse-ost-hinna-arvutamine/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://www.metsahind.com/teadmised/raieoiguse-muuk-samm-sammult/</loc><lastmod>2026-12-09</lastmod></url>
   <url><loc>https://www.metsahind.com/privaatsus/</loc></url>
+  <url><loc>https://www.metsahind.com/teadmised/metsa-hinnad-2026/</loc><lastmod>2026-12-18</lastmod></url>
 </urlset>
