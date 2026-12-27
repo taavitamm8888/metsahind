@@ -1,0 +1,9 @@
+{
+  "name": "metsahind-com",
+  "private": true,
+  "type": "module",
+  "description": "Ainult Netlify funktsioonide (kylastuste loendur) jaoks. Lehe ehitus sellest ei soltu.",
+  "dependencies": {
+    "@netlify/blobs": "^11.1.15"
+  }
+}

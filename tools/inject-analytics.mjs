@@ -31,6 +31,7 @@ const SNIPPET = `${MARKER}
     })(window, document, "clarity", "script", "${CLARITY_TAG}");
 </script>
 <script async src="https://app.pengobrr.com/t/v4/pengobrr.js" data-site-id="${PENGO_SITE_ID}" data-endpoint="${PENGO_ENDPOINT}"></script>
+<script defer src="/assets/mh-vaade.js"></script>
 </head>`;
 
 async function* htmlFiles(dir) {

@@ -7,3 +7,5 @@
 
 # Local Netlify CLI state (site link, cache). Machine specific, never commit.
 .netlify/
+
+node_modules/
